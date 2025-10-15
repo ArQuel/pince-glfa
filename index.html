@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine à Pince - Récolte de Peluches</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎪 Machine à Pince 🎪</h1>
+            <div class="score-board">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="collected">Peluches: <span id="collected">0</span></div>
+            </div>
+        </div>
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+        </div>
+        <div class="instructions">
+            <p>🎮 Utilisez les flèches directionnelles pour déplacer la pince</p>
+            <p>⬇️ Appuyez sur ESPACE pour descendre la pince</p>
+            <p>🧸 Attrapez les peluches pour marquer des points !</p>
+            <p>⚠️ <strong>ATTENTION :</strong> Seulement 10 essais ! Précision requise !</p>
+            <p>🔐 Atteignez 200 points pour débloquer le code secret !</p>
+            <p>⚠️ <strong>DANGER :</strong> TOUS les objets bougent ! Évitez les obstacles ⚠️ (0 points) !</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
