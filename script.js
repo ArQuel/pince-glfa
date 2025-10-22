@@ -24,7 +24,7 @@ class ClawMachineGame {
       maxY: 520, // Profondeur ajustée pour atteindre toutes les peluches
       originalY: 50,
       grabbedPlushie: null,
-      grabPrecision: 8, // Zone de précision beaucoup plus petite
+      grabPrecision: 5, // Zone de précision encore plus stricte
     };
 
     // Peluches à récolter
@@ -64,23 +64,23 @@ class ClawMachineGame {
       const difficultyRoll = Math.random();
       let width, height, points, difficulty;
 
-      if (difficultyRoll < 0.3) {
-        // 30% - Peluches TRÈS petites (très difficiles)
-        width = 15 + Math.random() * 10; // 15-25px
-        height = 15 + Math.random() * 10;
-        points = 80 + Math.random() * 40; // 80-120 points (récompense élevée)
+      if (difficultyRoll < 0.4) {
+        // 40% - Peluches TRÈS petites (très difficiles)
+        width = 12 + Math.random() * 8; // 12-20px (encore plus petites)
+        height = 12 + Math.random() * 8;
+        points = 90 + Math.random() * 50; // 90-140 points (récompense plus élevée)
         difficulty = "très difficile";
-      } else if (difficultyRoll < 0.6) {
+      } else if (difficultyRoll < 0.7) {
         // 30% - Peluches petites (difficiles)
-        width = 25 + Math.random() * 15; // 25-40px
-        height = 25 + Math.random() * 15;
-        points = 50 + Math.random() * 30; // 50-80 points
+        width = 20 + Math.random() * 12; // 20-32px (plus petites)
+        height = 20 + Math.random() * 12;
+        points = 50 + Math.random() * 25; // 50-75 points
         difficulty = "difficile";
       } else {
-        // 40% - Peluches normales (plus faciles)
-        width = 40 + Math.random() * 20; // 40-60px
-        height = 40 + Math.random() * 20;
-        points = 20 + Math.random() * 30; // 20-50 points
+        // 30% - Peluches normales (réduites aussi)
+        width = 32 + Math.random() * 15; // 32-47px (plus petites)
+        height = 32 + Math.random() * 15;
+        points = 25 + Math.random() * 20; // 25-45 points
         difficulty = "normale";
       }
 
@@ -100,16 +100,16 @@ class ClawMachineGame {
           ],
         grabbed: false,
         points: Math.floor(points),
-        // Mouvement pour TOUTES les peluches
-        moveSpeed: 0.2 + Math.random() * 0.5, // Toutes bougent maintenant
+        // Mouvement pour TOUTES les peluches (plus rapide)
+        moveSpeed: 0.3 + Math.random() * 0.6, // Mouvement plus rapide
         moveDirection: Math.random() * Math.PI * 2,
         originalX: 0, // Sera défini après la création
         moveRange:
           difficulty === "très difficile"
-            ? 40
+            ? 50
             : difficulty === "difficile"
-            ? 25
-            : 15,
+            ? 35
+            : 20, // Plus d'amplitude
       });
 
       // Définir la position originale après création
@@ -135,11 +135,11 @@ class ClawMachineGame {
           ],
         grabbed: false,
         isObstacle: true,
-        // Mouvement pour tous les obstacles aussi
-        moveSpeed: 0.15 + Math.random() * 0.3,
+        // Mouvement pour tous les obstacles aussi (plus rapide)
+        moveSpeed: 0.25 + Math.random() * 0.4, // Plus rapides
         moveDirection: Math.random() * Math.PI * 2,
         originalX: 0, // Sera défini après la création
-        moveRange: 20 + Math.random() * 15,
+        moveRange: 25 + Math.random() * 20, // Plus d'amplitude
       });
 
       // Définir la position originale après création
@@ -250,7 +250,8 @@ class ClawMachineGame {
         const distance = Math.abs(clawCenterX - obstacleCenterX);
 
         // Les obstacles "capturent" la pince même avec moins de précision
-        if (distance <= this.claw.grabPrecision + 5) {
+        if (distance <= this.claw.grabPrecision + 8) {
+          // Zone de capture des obstacles élargie
           obstacle.grabbed = true;
           this.claw.grabbedPlushie = obstacle;
           return; // Sortir immédiatement si obstacle attrapé
@@ -790,7 +791,7 @@ class ClawMachineGame {
     // Faire bouger TOUTES les peluches
     for (let plushie of this.plushies) {
       if (!plushie.grabbed) {
-        plushie.moveDirection += 0.02; // Rotation lente
+        plushie.moveDirection += 0.03; // Rotation plus rapide
         const offsetX = Math.sin(plushie.moveDirection) * plushie.moveRange;
         plushie.x = plushie.originalX + offsetX;
 
@@ -802,7 +803,7 @@ class ClawMachineGame {
     // Faire bouger tous les obstacles aussi
     for (let obstacle of this.obstacles) {
       if (!obstacle.grabbed) {
-        obstacle.moveDirection += 0.025; // Un peu plus rapide pour les différencier
+        obstacle.moveDirection += 0.035; // Encore plus rapide pour plus de difficulté
         const offsetX = Math.sin(obstacle.moveDirection) * obstacle.moveRange;
         obstacle.x = obstacle.originalX + offsetX;
 
